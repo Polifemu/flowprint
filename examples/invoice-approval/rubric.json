@@ -1,0 +1,173 @@
+{
+  "case": "invoice-approval",
+  "description": "Synthetic invoice approval case for Nordwind Components.",
+  "weights": {
+    "A": {
+      "structure": 0.25,
+      "data_format": 0.2,
+      "exception_rate": 0.2,
+      "compliance": 0.15,
+      "human_interaction": 0.1,
+      "volume_stability": 0.1
+    },
+    "V": {
+      "volume": 0.3,
+      "cycle_time_share": 0.2,
+      "cost": 0.2,
+      "error_rate": 0.2,
+      "impact": 0.1
+    },
+    "F": {
+      "data_availability": 0.3,
+      "integration": 0.25,
+      "risk": 0.25,
+      "change": 0.2
+    },
+    "E": {
+      "build": 0.35,
+      "integration_effort": 0.3,
+      "data_prep": 0.2,
+      "change_effort": 0.15
+    }
+  },
+  "activities": {
+    "extract_invoice_data": {
+      "label": "Extract invoice data",
+      "sla_days": 1.0,
+      "type": "llm_extraction",
+      "rationale": "Unstructured PDF/email input, high volume, data quality drives downstream rework.",
+      "features": {
+        "structure": 0.7,
+        "data_format": 0.5,
+        "exception_rate": 0.8,
+        "compliance": 0.9,
+        "human_interaction": 1.0,
+        "volume_stability": 1.0,
+        "volume": 1.0,
+        "cycle_time_share": 0.1,
+        "cost": 1.0,
+        "error_rate": 0.9,
+        "impact": 0.8,
+        "data_availability": 0.9,
+        "integration": 0.8,
+        "risk": 0.9,
+        "change": 0.7,
+        "build": 0.2,
+        "integration_effort": 0.3,
+        "data_prep": 0.3,
+        "change_effort": 0.2
+      }
+    },
+    "match_with_po": {
+      "label": "Match with PO",
+      "sla_days": 1.0,
+      "type": "ml",
+      "rationale": "Structured comparison with historical labels; errors create rework loops.",
+      "features": {
+        "structure": 0.8,
+        "data_format": 0.9,
+        "exception_rate": 0.6,
+        "compliance": 0.8,
+        "human_interaction": 0.8,
+        "volume_stability": 0.9,
+        "volume": 1.0,
+        "cycle_time_share": 0.05,
+        "cost": 0.7,
+        "error_rate": 0.9,
+        "impact": 0.7,
+        "data_availability": 0.9,
+        "integration": 0.8,
+        "risk": 0.8,
+        "change": 0.7,
+        "build": 0.3,
+        "integration_effort": 0.4,
+        "data_prep": 0.3,
+        "change_effort": 0.2
+      }
+    },
+    "schedule_payment": {
+      "label": "Schedule payment",
+      "sla_days": 3.0,
+      "type": "rpa",
+      "rationale": "Rule-based, but the wait is a payment-run policy, not manual work; bank integration is non-trivial.",
+      "features": {
+        "structure": 1.0,
+        "data_format": 1.0,
+        "exception_rate": 0.9,
+        "compliance": 0.9,
+        "human_interaction": 1.0,
+        "volume_stability": 1.0,
+        "volume": 1.0,
+        "cycle_time_share": 0.35,
+        "cost": 0.2,
+        "error_rate": 0.2,
+        "impact": 0.5,
+        "data_availability": 1.0,
+        "integration": 0.95,
+        "risk": 0.95,
+        "change": 0.8,
+        "build": 0.2,
+        "integration_effort": 0.6,
+        "data_prep": 0.2,
+        "change_effort": 0.4
+      }
+    },
+    "resolve_mismatch": {
+      "label": "Resolve mismatch",
+      "sla_days": 2.0,
+      "type": "human_in_the_loop",
+      "rationale": "Judgment, supplier negotiation and exception handling; automate triage, not the decision.",
+      "features": {
+        "structure": 0.2,
+        "data_format": 0.3,
+        "exception_rate": 0.2,
+        "compliance": 0.6,
+        "human_interaction": 0.2,
+        "volume_stability": 0.7,
+        "volume": 0.55,
+        "cycle_time_share": 0.2,
+        "cost": 1.0,
+        "error_rate": 0.8,
+        "impact": 0.8,
+        "data_availability": 0.6,
+        "integration": 0.5,
+        "risk": 0.5,
+        "change": 0.6,
+        "build": 0.5,
+        "integration_effort": 0.5,
+        "data_prep": 0.6,
+        "change_effort": 0.7
+      }
+    },
+    "approve_invoice": {
+      "label": "Approve invoice",
+      "sla_days": 2.0,
+      "type": "do_not_automate",
+      "rationale": "Regulated approval; automate routing and reminders, keep the decision human.",
+      "features": {
+        "structure": 0.2,
+        "data_format": 0.6,
+        "exception_rate": 0.4,
+        "compliance": 0.3,
+        "human_interaction": 0.4,
+        "volume_stability": 0.8,
+        "volume": 0.8,
+        "cycle_time_share": 1.0,
+        "cost": 0.5,
+        "error_rate": 0.2,
+        "impact": 0.4,
+        "data_availability": 0.7,
+        "integration": 0.6,
+        "risk": 0.4,
+        "change": 0.5,
+        "build": 0.4,
+        "integration_effort": 0.6,
+        "data_prep": 0.5,
+        "change_effort": 0.8
+      },
+      "caps": {
+        "A": 0.3
+      }
+    }
+  }
+}
