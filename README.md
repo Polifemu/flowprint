@@ -1,5 +1,7 @@
 # Flowprint
 
+[![CI](https://github.com/Polifemu/flowprint/actions/workflows/ci.yml/badge.svg)](https://github.com/Polifemu/flowprint/actions/workflows/ci.yml)
+
 **From business process to Petri net to a defensible AI automation plan.**
 
 > **Status:** pre-alpha. The method and scoring model are documented; the
